@@ -1,0 +1,31 @@
+{
+  "phien_ban":1,"du_an":"leo","tin_hieu_cao_nhat":"T4",
+  "bug":[
+    {"id":"B-101","trieu_chung":"nhay tang","tai_hien":{"on_dinh":true,"buoc":["x"],"tin_hieu":"T4"},
+     "cum":"C-90","vai":"dai_dien","gia_thuyet":"gt","tang_du_dinh":"S3","trang_thai":"dang_sua","cham_file":["A.swift"],
+     "lich_su":[{"tang":"S1","lan":1,"ket_qua":"do","ly_do_leo":"co ly do"},{"tang":"S3","lan":1,"ket_qua":"do"}],"doi_chung":null},
+    {"id":"B-102","trieu_chung":"thieu ly do leo","tai_hien":{"on_dinh":true,"buoc":["x"],"tin_hieu":"T4"},
+     "cum":"C-91","vai":"dai_dien","gia_thuyet":"gt","tang_du_dinh":"S1","trang_thai":"dang_sua","cham_file":["B.swift"],
+     "lich_su":[{"tang":"S0","lan":1,"ket_qua":"do"},{"tang":"S1","lan":1,"ket_qua":"do"}],"doi_chung":null},
+    {"id":"B-103","trieu_chung":"thu qua 2 lan mot tang","tai_hien":{"on_dinh":true,"buoc":["x"],"tin_hieu":"T4"},
+     "cum":"C-92","vai":"dai_dien","gia_thuyet":"gt","tang_du_dinh":"S1","trang_thai":"dang_sua","cham_file":["C.swift"],
+     "lich_su":[{"tang":"S1","lan":1,"ket_qua":"do"},{"tang":"S1","lan":2,"ket_qua":"do"},{"tang":"S1","lan":3,"ket_qua":"do"}],"doi_chung":null},
+    {"id":"B-104","trieu_chung":"xong ma chua doi chung","tai_hien":{"on_dinh":true,"buoc":["x"],"tin_hieu":"T4"},
+     "cum":"C-93","vai":"dai_dien","gia_thuyet":"gt","tang_du_dinh":"S0","trang_thai":"xong","cham_file":["D.swift"],
+     "lich_su":[{"tang":"S0","lan":1,"ket_qua":"xanh"}],"doi_chung":{"bug_quay_lai":false,"chet_theo":[]}},
+    {"id":"B-105","trieu_chung":"sua ma chua co gia thuyet","tai_hien":{"on_dinh":true,"buoc":["x"],"tin_hieu":"T4"},
+     "cum":"C-94","vai":"dai_dien","gia_thuyet":null,"tang_du_dinh":"S1","trang_thai":"dang_sua","cham_file":["E.swift"],
+     "lich_su":[],"doi_chung":null},
+    {"id":"B-106","trieu_chung":"chua tai hien ma da sua","tai_hien":{"on_dinh":false,"buoc":[],"tin_hieu":"T4"},
+     "cum":"C-95","vai":"dai_dien","gia_thuyet":"gt","tang_du_dinh":"S1","trang_thai":"dang_sua","cham_file":["F.swift"],
+     "lich_su":[],"doi_chung":null}
+  ],
+  "cum":[
+    {"id":"C-90","nghi_can":"n","thanh_vien":["B-101"],"dai_dien":"B-101","cham_file":["A.swift"]},
+    {"id":"C-91","nghi_can":"n","thanh_vien":["B-102"],"dai_dien":"B-102","cham_file":["B.swift"]},
+    {"id":"C-92","nghi_can":"n","thanh_vien":["B-103"],"dai_dien":"B-103","cham_file":["C.swift"]},
+    {"id":"C-93","nghi_can":"n","thanh_vien":["B-104"],"dai_dien":"B-104","cham_file":["D.swift"]},
+    {"id":"C-94","nghi_can":"n","thanh_vien":["B-105"],"dai_dien":"B-105","cham_file":["E.swift"]},
+    {"id":"C-95","nghi_can":"n","thanh_vien":["B-106"],"dai_dien":"B-106","cham_file":["F.swift"]}
+  ]
+}
