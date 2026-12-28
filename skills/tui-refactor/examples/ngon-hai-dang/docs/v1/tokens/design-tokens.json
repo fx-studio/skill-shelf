@@ -1,0 +1,4 @@
+{
+  "color": { "night": "#14213D", "beam": "#FFD166" },
+  "rule": { "nights": 30, "darkSpeed": 0.4 }
+}
