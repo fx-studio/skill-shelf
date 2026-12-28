@@ -125,7 +125,8 @@ Called by name with no content → print the mode table. Do not ask around.
 /tui-fix [mode] <nội dung>
   --detail        show reasoning, scoring, and the full ladder trace
   --tu-chay       let mode `chốt` run the revert itself (needs clean git)
-  --tran <n>      override the hard ceiling (default 10)
+  --tran <n>      override the hard ceiling (default 10); pass it on to
+                  every `so.py validate` call
   --so <path>     ledger path (default .tui-fix/so.json)
 ```
 

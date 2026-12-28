@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """so.py — kiem tra va tinh toan tren so bug cua tui-fix.
 
-Dung: python3 so.py <lenh> [duong-dan]
+Dung: python3 so.py <lenh> [duong-dan] [--tran <n>]
   init      tao so rong
   validate  kiem tinh nhat quan (loi cung + canh bao)
   queue     xep hang + gom lo song song + danh sach cho
@@ -9,6 +9,7 @@ Dung: python3 so.py <lenh> [duong-dan]
   stats     bang trang thai
 
 Mac dinh duong dan: .tui-fix/so.json
+--tran <n>  doi tran cung cua validate (mac dinh 10)
 """
 import json
 import sys
@@ -60,7 +61,7 @@ def tin_hieu_cua(bug, so):
 
 # ---------------------------------------------------------------- validate
 
-def validate(so):
+def validate(so, tran=TRAN_CUNG):
     loi, canh = [], []
     bugs = so.get("bug", [])
     cums = so.get("cum", [])
@@ -115,8 +116,8 @@ def validate(so):
                                     f"-> nen chuyen trang_thai sang 'chan'")
 
         # tran cung + ly do leo
-        if len(lich_su) > TRAN_CUNG:
-            loi.append(f"{bid}: {len(lich_su)} lan thu, vuot tran cung {TRAN_CUNG}")
+        if len(lich_su) > tran:
+            loi.append(f"{bid}: {len(lich_su)} lan thu, vuot tran cung {tran}")
         dem_tang = {}
         for i, h in enumerate(lich_su):
             t = h.get("tang")
@@ -198,13 +199,19 @@ def xep_hang(so):
 
 
 def gom_lo(hang):
-    """Cac bug khong giao nhau o cham_file thi lam song song duoc."""
+    """Cac bug khong giao nhau o cham_file thi lam song song duoc.
+
+    cham_file rong = chua biet cham gi = giao voi tat ca, nen dung lo rieng.
+    """
     lo, con = [], list(hang)
     while con:
+        if not con[0].get("cham_file"):
+            lo.append([con.pop(0)])
+            continue
         batch, da_dung, giu = [], set(), []
         for b in con:
             f = set(b.get("cham_file") or [])
-            if f and (f & da_dung):
+            if not f or (f & da_dung):
                 giu.append(b)
             else:
                 batch.append(b)
@@ -235,8 +242,8 @@ def no_tin_hieu(so):
 
 # ------------------------------------------------------------------ output
 
-def in_validate(so):
-    loi, canh = validate(so)
+def in_validate(so, tran=TRAN_CUNG):
+    loi, canh = validate(so, tran)
     for l in loi:
         print(f"LOI    {l}")
     for c in canh:
@@ -310,15 +317,27 @@ def init(path):
     return 0
 
 
+def tach_tran(args):
+    """Tach co --tran <n> khoi tham so, tra ve (tham so con lai, tran)."""
+    if "--tran" not in args:
+        return args, TRAN_CUNG
+    i = args.index("--tran")
+    gia_tri = args[i + 1] if i + 1 < len(args) else ""
+    if not gia_tri.isdecimal() or int(gia_tri) < 1:
+        sys.exit("--tran can mot so nguyen duong, vi du: --tran 5")
+    return args[:i] + args[i + 2:], int(gia_tri)
+
+
 def main():
-    if len(sys.argv) < 2:
+    args, tran = tach_tran(sys.argv[1:])
+    if not args:
         sys.exit(__doc__)
-    lenh = sys.argv[1]
-    path = sys.argv[2] if len(sys.argv) > 2 else MAC_DINH
+    lenh = args[0]
+    path = args[1] if len(args) > 1 else MAC_DINH
     if lenh == "init":
         return init(path)
     so = doc(path)
-    return {"validate": in_validate, "queue": in_queue,
+    return {"validate": lambda s: in_validate(s, tran), "queue": in_queue,
             "debt": in_debt, "stats": in_stats}.get(lenh, lambda _: sys.exit(__doc__))(so)
 
 
