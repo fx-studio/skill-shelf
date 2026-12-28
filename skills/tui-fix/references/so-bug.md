@@ -159,6 +159,8 @@ python3 scripts/so.py validate  .tui-fix/so.json    # lỗi cứng + cảnh báo
 python3 scripts/so.py queue     .tui-fix/so.json    # hàng đợi + lô song song
 python3 scripts/so.py debt      .tui-fix/so.json    # nợ tín hiệu
 python3 scripts/so.py stats     .tui-fix/so.json    # bảng trạng thái
+
+python3 scripts/so.py validate  .tui-fix/so.json --tran 5   # đổi trần cứng, mặc định 10
 ```
 
 `validate` trả exit code 1 khi có lỗi cứng. **Chạy nó sau mỗi lần sửa sổ, và
