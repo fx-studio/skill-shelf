@@ -27,6 +27,8 @@ Skills here follow a rule: **small surface, real use, no ceremony.** If a skill 
 | [ai-frontier-watch](./skills/ai-frontier-watch) | Daily/weekly brief on AI frontier... | Khi cần track model release, paper, EU AI Act |
 | [tui-code](./skills/tui-code) | Disciplined code-gen: auto-picks a 5-rung rigor level (TRIVIAL→SPEC) to decide planning depth and leave readable traces | Bất cứ khi viết/thêm/sửa/refactor code — để hôm sau đọc vẫn hiểu, và không code trước khi hiểu đề |
 | [tui-fix](./skills/tui-fix) | Bug-fixing discipline for a pile of bugs: cluster by root cause, diagnose before repairing, cap repair scope by what you can verify, confirm each fix by reverting it | Khi có nhiều bug cùng lúc. Chỉ chạy khi gọi tên `/tui-fix`; một bug lẻ thì để `tui-code` lo |
+| [tui-idea](./skills/tui-idea) | Grow a raw app or game idea into a locked brief: scan rivals, diverge into 3 to 5 concepts, prototype the core loop, cut the scope, set kill criteria | Khi có ý tưởng app/game mới. Chỉ chạy khi gọi tên `/tui-idea` |
+| [tui-refactor](./skills/tui-refactor) | Design the next version of an app or game: rebuild the current UI as a canvas, lock the idea by Q&A, design the new canvas, write a full doc pack for coding agents | Khi muốn làm lại app/game đang chạy, hoặc nối tiếp brief từ `tui-idea`. Chỉ chạy khi gọi tên `/tui-refactor` |
 
 Each skill folder is self-contained. Read its `SKILL.md` to see the trigger conditions, required inputs, and example outputs.
 
@@ -189,6 +191,8 @@ Skill trong repo này tuân theo một quy tắc: **bề mặt hẹp, dùng đư
 | [ai-frontier-watch](./skills/ai-frontier-watch) | Daily/weekly brief on AI frontier... | Khi cần track model release, paper, EU AI Act |
 | [tui-code](./skills/tui-code) | Quy trình sinh code có kỷ luật: tự xếp 5 nấc rigor (TRIVIAL→SPEC) để quyết độ sâu lập plan và luôn để lại dấu vết dễ đọc | Bất cứ khi viết/thêm/sửa/refactor code — để hôm sau đọc vẫn hiểu, và không code trước khi hiểu đề |
 | [tui-fix](./skills/tui-fix) | Sửa bug có kỷ luật khi bug dồn đống: gom theo nguyên nhân, chẩn đoán trước khi sửa, phạm vi sửa bị chặn bởi thứ đo được, đối chứng bằng cách revert | Khi có nhiều bug cùng lúc. Chỉ chạy khi gọi tên `/tui-fix`; một bug lẻ thì để `tui-code` lo |
+| [tui-idea](./skills/tui-idea) | Nuôi một ý tưởng app/game thô thành brief đã chốt: soi đối thủ, toả 3 đến 5 concept, thử vòng lặp chính, cắt phạm vi, đặt tiêu chí dừng | Khi có ý tưởng app/game mới. Chỉ chạy khi gọi tên `/tui-idea` |
+| [tui-refactor](./skills/tui-refactor) | Thiết kế phiên bản mới cho app/game: dựng lại giao diện hiện tại thành canvas, hỏi đáp để chốt ý, vẽ canvas mới, viết bộ tài liệu cho agent code | Khi muốn làm lại app/game đang chạy, hoặc nối tiếp brief từ `tui-idea`. Chỉ chạy khi gọi tên `/tui-refactor` |
 
 Mỗi thư mục skill là self-contained. Đọc `SKILL.md` của nó để xem trigger condition, input cần có, và ví dụ output.
 

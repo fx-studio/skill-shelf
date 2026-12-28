@@ -1,0 +1,8 @@
+{
+  "source": "tui-idea",
+  "stage": "03-done",
+  "version": "v1",
+  "project": "ngon-hai-dang",
+  "platforms": ["ios", "android"],
+  "prototype": ""
+}
