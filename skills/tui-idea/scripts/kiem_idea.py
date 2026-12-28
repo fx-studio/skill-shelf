@@ -20,7 +20,7 @@ def fail(m): fails.append(m)
 def table(text):
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in text.splitlines() if l.strip().startswith("|")]
     rows = [r for r in rows if not all(set(c) <= set("-: ") for c in r)]
-    return rows[0], rows[1:] if rows else ([], [])
+    return (rows[0], rows[1:]) if rows else ([], [])
 
 def main():
     if len(sys.argv) < 2: print(__doc__); sys.exit(2)
