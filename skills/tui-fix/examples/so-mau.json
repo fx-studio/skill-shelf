@@ -1,0 +1,32 @@
+{
+  "phien_ban": 1,
+  "du_an": "demo",
+  "tin_hieu_cao_nhat": "T2",
+  "bug": [
+    {"id":"B-001","trieu_chung":"crash khi mo tab Lich su","tai_hien":{"on_dinh":true,"buoc":["mo app","tab Lich su"],"tin_hieu":"T2"},
+     "cum":"C-01","vai":"dai_dien","gia_thuyet":"cache nil khi lan dau","tang_du_dinh":"S2",
+     "trang_thai":"dang_sua","cham_file":["HistoryVM.swift"],"chan_hang":true,
+     "lich_su":[{"tang":"S1","lan":1,"ket_qua":"do","ly_do_leo":"ben goi cung gia dinh sai"},{"tang":"S2","lan":1,"ket_qua":"do"}],"doi_chung":null},
+    {"id":"B-002","trieu_chung":"danh sach nhan doi","tai_hien":{"on_dinh":true,"buoc":["keo cuoi","Tai them"],"tin_hieu":"T3"},
+     "cum":"C-01","vai":"thanh_vien","gia_thuyet":null,"tang_du_dinh":null,
+     "trang_thai":"da_gom","cham_file":["HistoryVM.swift"],"lich_su":[],"doi_chung":null},
+    {"id":"B-003","trieu_chung":"sai mui gio o man Chi tiet","tai_hien":{"on_dinh":true,"buoc":["mo chi tiet"],"tin_hieu":"T2"},
+     "cum":"C-02","vai":"dai_dien","gia_thuyet":"format theo TZ client","tang_du_dinh":"S3",
+     "trang_thai":"dang_sua","cham_file":["DateFmt.swift"],"lich_su":[],"doi_chung":null},
+    {"id":"B-004","trieu_chung":"nut Luu doi khi khong co mang","tai_hien":{"on_dinh":false,"buoc":[],"tin_hieu":"T2"},
+     "cum":null,"vai":null,"trang_thai":"khong_tai_hien","cham_file":[],"lich_su":[],"doi_chung":null},
+    {"id":"B-005","trieu_chung":"badge khong reset","tai_hien":{"on_dinh":false,"buoc":[],"tin_hieu":"T2"},
+     "cum":null,"vai":null,"trang_thai":"khong_tai_hien","cham_file":[],"lich_su":[],"doi_chung":null},
+    {"id":"B-006","trieu_chung":"scroll giat o Feed","tai_hien":{"on_dinh":false,"buoc":[],"tin_hieu":"T2"},
+     "cum":null,"vai":null,"trang_thai":"khong_tai_hien","cham_file":[],"lich_su":[],"doi_chung":null},
+    {"id":"B-007","trieu_chung":"typo nhan nut","tai_hien":{"on_dinh":true,"buoc":["mo Cai dat"],"tin_hieu":"T2"},
+     "cum":"C-03","vai":"dai_dien","gia_thuyet":"sai key localization","tang_du_dinh":"S0",
+     "trang_thai":"xong","cham_file":["Strings.swift"],
+     "lich_su":[{"tang":"S0","lan":1,"ket_qua":"xanh"}],"doi_chung":{"bug_quay_lai":true,"chet_theo":[]}}
+  ],
+  "cum": [
+    {"id":"C-01","nghi_can":"offset/cache khong reset","thanh_vien":["B-001","B-002"],"dai_dien":"B-001","cham_file":["HistoryVM.swift"]},
+    {"id":"C-02","nghi_can":"format ngay theo TZ client","thanh_vien":["B-003"],"dai_dien":"B-003","cham_file":["DateFmt.swift"]},
+    {"id":"C-03","nghi_can":"key localization thieu","thanh_vien":["B-007"],"dai_dien":"B-007","cham_file":["Strings.swift"]}
+  ]
+}
